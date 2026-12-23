@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Retention Study | Ranking customers for review</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use this interactive study.</noscript>
+    <div class="wrap">
+      <header class="bar">
+        <div class="brand">
+          <svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true">
+            <path
+              d="M2 26C8 10 12 3 36 3"
+              stroke="#a33b12"
+              stroke-width="4"
+              fill="none"
+            />
+            <path
+              d="M2 26L36 3"
+              stroke="#667674"
+              stroke-dasharray="3 4"
+              stroke-width="2"
+              fill="none"
+            /></svg
+          >Retention Study
+        </div>
+        <div class="actions">
+          <button id="method">Study design</button
+          ><button id="save" class="primary">Download curve</button>
+        </div>
+      </header>
+      <main>
+        <div class="title">
+          <p>Telecom · Historical ranking experiment</p>
+          <h1>Who makes the call list?</h1>
+          <p id="source"></p>
+        </div>
+        <div class="experiment">
+          <section class="controls" aria-labelledby="budgetTitle">
+            <h2 id="budgetTitle">Review capacity</h2>
+            <div class="big">
+              <output id="limit" for="slots"></output>
+              <span id="population"></span>
+            </div>
+            <label for="slots">Customers the team can review</label>
+            <input id="slots" type="range" step="1" min="1" />
+            <div
+              id="presets"
+              class="actions"
+              role="group"
+              aria-label="Share of the test set"
+            ></div>
+            <label for="model">Ranking model</label>
+            <select id="model">
+              <option value="trees">Gradient-boosted trees</option>
+              <option value="linear">Logistic regression</option>
+            </select>
+            <div class="answer" role="status">
+              <p id="hit"></p>
+              <p id="impact"></p>
+            </div>
+          </section>
+          <section class="figure" aria-labelledby="chart-title">
+            <h2 id="chart-title">How many departures are in reach?</h2>
+            <p>
+              Read up from a call budget to find the number of historical
+              churners included.
+            </p>
+            <div class="legend">
+              <span>Boosted trees</span><span>Logistic regression</span
+              ><span>Random expectation</span>
+            </div>
+            <svg id="graph" role="img" aria-labelledby="description"></svg>
+            <p class="sub" id="description"></p>
+          </section>
+        </div>
+        <section class="comparison">
+          <h2>At this capacity</h2>
+          <p>
+            Precision is the share of the list that left. Recall is the share of
+            all departures included in the list.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Found</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>Lift</th>
+              </tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+          <p class="sub">
+            Random selection is an expectation, so its counts can be fractional.
+            Lift compares precision with the test set’s overall departure rate.
+          </p>
+        </section>
+        <section class="decision">
+          <h2>Before calling anyone</h2>
+          <p>
+            A risk score cannot tell us who would stay after a call. Test
+            outreach against a randomized control group before estimating its
+            impact. No real customer contact details are present.
+          </p>
+        </section>
+      </main>
+      <footer>
+        <a href="https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset"
+          >UCI Iranian Churn · CC BY 4.0</a
+        >
+        <div class="actions">
+          <a href="retention.ipynb" download>Colab notebook</a
+          ><a href="README.md">Source notes</a>
+        </div>
+      </footer>
+    </div>
+    <dialog id="methodology" aria-labelledby="why">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="why">From data to call list</h2>
+      <p id="split"></p>
+      <p>
+        The predictors span months one to nine. The outcome is recorded at month
+        twelve. Age, age group, account status and the composite value field
+        stay out of the main models.
+      </p>
+      <p id="val"></p>
+      <p id="test"></p>
+      <h3>How robust is this?</h3>
+      <p>
+        Identical nine-feature profiles stay together. Records have no reliable
+        calendar for testing a future cohort. The same account cannot be tracked
+        by a verified ID. This result describes one grouped split.
+      </p>
+      <p>
+        The notebook includes a separate synthetic example showing what happens
+        when a transcript accidentally includes the eventual outcome.
+      </p>
+    </dialog>
+  </body>
+</html>
